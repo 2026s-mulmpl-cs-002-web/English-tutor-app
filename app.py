@@ -30,83 +30,125 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 
-/* hide Streamlit chrome */
+/* Hide Streamlit UI */
 #MainMenu, header, footer,
 [data-testid="stToolbar"],
 [data-testid="stDecoration"],
-.stDeployButton { visibility:hidden!important; height:0!important; display:none!important; }
+.stDeployButton { display:none !important; }
 
-html, body, [class*="css"], .stApp {
-    font-family:'Nunito',sans-serif!important;
-    background:#e8faf6!important;
+/* Base */
+html, body, .stApp {
+    font-family:'Nunito',sans-serif !important;
+    background:#e8faf6 !important;
 }
+
+/* Container */
 .block-container {
-    background:#e8faf6!important;
-    max-width:860px!important;
-    padding-top:1.4rem!important;
+    max-width:900px !important;
     margin:auto;
+    padding:1rem !important;
 }
 
+/* Title */
 .big-title {
-    font-size:40px; font-weight:900; text-align:center;
+    font-size:32px;
+    font-weight:900;
+    text-align:center;
     background:linear-gradient(90deg,#009688,#26c6a2,#0288d1,#7b1fa2);
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-    background-clip:text; line-height:1.2; margin-bottom:2px;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
 }
+
+/* Subtitle */
 .subtitle {
-    text-align:center; color:#00796b;
-    font-size:15px; font-weight:600; margin-bottom:18px;
+    text-align:center;
+    color:#004d40;
+    font-size:14px;
+    font-weight:600;
 }
-.stTextArea textarea {
-    background:#fff!important; color:#1a1a2e!important;
-    border:2px solid #80cbc4!important; border-radius:12px!important;
-    font-size:15px!important; font-family:'Nunito',sans-serif!important;
-    caret-color: #000 !important;
 
-
-        border:1px solid #b2dfdb !important;
-    box-shadow:0 2px 8px rgba(0,0,0,0.05) !important;
-
-    padding:12px !important;
-    transition:all 0.2s ease-in-out !important;
+/* Textarea */
+textarea {
+    background:#ffffff !important;
+    color:#000000 !important;
+    border-radius:12px !important;
+    border:2px solid #009688 !important;
+    font-size:16px !important;
 }
-.stTextArea textarea:focus {
-    border:1px solid #009688 !important;
-    box-shadow:0 0 0 2px rgba(0,150,136,0.2) !important;
-    outline:none !important;
-}
-.stTextArea label { color:#00695c!important; font-weight:700!important; font-size:14px!important; }
-.stAudioInput label { color:#00695c!important; font-weight:700!important; }
 
+/* Buttons */
 .stButton>button {
-    background:linear-gradient(90deg,#009688,#26a69a)!important;
-    color:#fff!important; font-size:16px!important; font-weight:800!important;
-    border-radius:50px!important; border:none!important;
-    padding:12px 24px!important;
-    box-shadow:0 4px 14px rgba(0,150,136,.35)!important;
-    width:100%; transition:transform .15s;
+    background:#009688 !important;
+    color:white !important;
+    font-weight:800 !important;
+    border-radius:30px !important;
 }
-.stButton>button:hover { transform:scale(1.03)!important; }
 
+/* 🔥 FIX: Quick Stats cards (HIGH CONTRAST) */
 .stat-card {
-    background:linear-gradient(135deg,#b2dfdb,#e0f7fa);
-    border:1.5px solid #80cbc4; border-radius:14px;
-    padding:12px 6px; text-align:center;
+    background:#ffffff !important;
+    border:2px solid #009688 !important;
+    border-radius:14px;
+    padding:14px;
 }
-.stat-num { font-size:28px; font-weight:900; color:#00695c; }
-.stat-lbl { font-size:12px; color:#004d40; font-weight:600; }
 
-.audio-panel {
-    background:linear-gradient(135deg,#b2dfdb,#e0f7fa);
-    border:2px solid #80cbc4; border-radius:16px;
-    padding:16px; margin:16px 0;
-    color:#004d40; font-weight:700; font-size:14px;
+.stat-num {
+    font-size:26px;
+    font-weight:900;
+    color:#000000 !important;   /* BLACK for visibility */
 }
-hr { border-color:#b2dfdb!important; }
-.stAlert { border-radius:12px!important; }
+
+.stat-lbl {
+    font-size:13px;
+    color:#333333 !important;   /* DARK TEXT */
+}
+
+/* 🔥 FIX: Audio panel */
+.audio-panel {
+    background:#ffffff !important;
+    border:2px solid #009688 !important;
+    color:#000000 !important;
+}
+
+/* 🔥 FIX: Voice recorder */
+[data-testid="stAudioInput"] {
+    background:#ffffff !important;
+    border:2px solid #009688 !important;
+    border-radius:12px;
+    padding:10px;
+}
+
+/* 🔥 MOBILE RESPONSIVENESS */
+@media (max-width: 768px) {
+
+    .big-title {
+        font-size:24px;
+    }
+
+    .stat-card {
+        padding:10px;
+    }
+
+    .stat-num {
+        font-size:20px;
+    }
+
+    .stat-lbl {
+        font-size:11px;
+    }
+
+    /* Stack columns */
+    .stColumns {
+        flex-direction:column !important;
+    }
+
+    /* Sentence cards grid */
+    .grid {
+        grid-template-columns: 1fr !important;
+    }
+}
 </style>
 """, unsafe_allow_html=True)
-
 # ── TITLE ────────────────────────────────────────────────────────────────────
 st.markdown('<div class="big-title">My English Tutor</div>', unsafe_allow_html=True)
 st.markdown('<div class="subtitle">Learn every word and sentence — the fun, easy way!</div>', unsafe_allow_html=True)
